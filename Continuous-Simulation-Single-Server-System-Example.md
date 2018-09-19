@@ -24,20 +24,17 @@ A simple machine simulation where jobs arrive, are loaded by an idle machine, pr
 
 (s/def ::m #{0 1})
 (s/def ::q (s/int-in 0 1e9))
-(s/def :buffer-empty/q #{0})
-(s/def :some-buffer/q (s/int-in 1 1e9))
 (s/def ::state (s/keys :req-un [::m ::q]))
 
-(s/def :empty/state (s/and map? empty?))
-
+(s/def :buffer-empty/q #{0})
+(s/def :some-buffer/q (s/int-in 1 1e9))
 (s/def :idle/m #{1})
-(s/def :idle/state (s/keys :req-un [:idle/m :some-buffer/q]))
-
-(s/def :idle.buffer-empty/state (s/keys :req-un [:idle/m :buffer-empty/q]))
-
 (s/def :busy/m #{0})
-(s/def :busy/state (s/keys :req-un [:busy/m :some-buffer/q]))
 
+(s/def :empty/state (s/and map? empty?))
+(s/def :idle/state (s/keys :req-un [:idle/m :some-buffer/q]))
+(s/def :idle.buffer-empty/state (s/keys :req-un [:idle/m :buffer-empty/q]))
+(s/def :busy/state (s/keys :req-un [:busy/m :some-buffer/q]))
 (s/def :busy.buffer-empty/state (s/keys :req-un [:busy/m :buffer-empty/q]))
 
 (stepdef ::step
